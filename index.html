@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sebastiano Ticli | Junior Full Stack &amp; Mobile Developer</title>
+  <meta name="description" content="Junior Full Stack &amp; Mobile Developer. React, Python e Flutter. Progetti, competenze e contatti di Sebastiano Ticli." />
+  <meta property="og:title" content="Sebastiano Ticli | Junior Full Stack &amp; Mobile Developer" />
+  <meta property="og:description" content="Junior Full Stack &amp; Mobile Developer. React, Python e Flutter. Progetti, competenze e contatti di Sebastiano Ticli." />
+  <meta property="og:type" content="website" />
+  <meta name="author" content="Sebastiano Ticli" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Space Grotesk", "ui-sans-serif", "system-ui"],
+            mono: ["IBM Plex Mono", "ui-monospace", "SFMono-Regular"],
+          },
+          colors: {
+            ink: "#0B1020",
+            paper: "#F7F7FB",
+            tech: { 
+              cyan: "#00E5FF",
+              lime: "#B6FF4D",
+              magenta: "#FF3DF2",
+              amber: "#ffff00",
+              slate: "#A7B0C3",
+              mail: "#ffad22",
+              discord: "#5865F2",
+              linkedin: "#0A66C2",
+              vscode: "#179ff1",
+              github: "#c6cdd5",
+              postman: "#FF6C37",
+              docker: "#1D63ED",
+              trello: "#0079bf",
+              miro: "#FFD02F",
+              canva: "#07B9CE",
+              google: "#FBBC04",
+              microsoft: "#F14F21",
+            }
+          },
+          boxShadow: {
+            brutal: "10px 10px 0 #0B1020",
+            brutalSm: "6px 6px 0 #0B1020",
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+
+  <style>
+    :root{
+      --ink:#0B1020;
+      --paper:#F7F7FB;
+
+      --bg: var(--paper);
+      --fg: var(--ink);
+
+      --grid: rgba(11,16,32,.08);
+      --dot: rgba(11,16,32,.18);
+      --hatch: rgba(11,16,32,.08);
+    }
+
+    body{
+      background-color: var(--bg);
+      color: var(--fg);
+      /* clean tech background: soft grid + dots + subtle diagonal */
+      background-image:
+        radial-gradient(var(--dot) 1px, transparent 1px),
+        linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 12px),
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 18px 18px, 12px 12px, 90px 90px, 90px 90px;
+      background-position: 0 0, 0 0, 0 0, 0 0;
+    }
+
+    /* subtle scanlines, optional but very light (won't feel busy) */
+    .scanlines::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.02) 0px,
+        rgba(255,255,255,0.02) 1px,
+        transparent 2px,
+        transparent 7px
+      );
+      opacity: .35;
+      z-index: 0;
+    }
+    /* reveal */
+    .reveal{ opacity:0; transform: translateY(10px); transition: all .45s cubic-bezier(.2,.8,.2,1); }
+    .reveal.is-visible{ opacity:1; transform: translateY(0); }
+
+    :focus-visible{ outline: 4px solid #FF3DF2; outline-offset: 3px; }
+
+    /* Brutal hover: consistent, not chaotic */
+    .press:hover{ transform: translate(2px,-2px); }
+    .press:active{ transform: translate(0,0); box-shadow: none !important; }
+
+    /* Image cards: make visuals feel premium but still brutal */
+    .image-card{
+      display:block;
+      width:100%;
+      height:auto;
+      border-radius: 14px;
+      transition: transform .28s ease, filter .28s ease;
+    }
+    
+
+    
+    @media (hover:hover) {
+      .image-card:hover{
+        transform: translate(-6px, 6px);
+        filter: contrast(1.03);
+      }
+    }
+.project-image:hover{
+      transform: none !important;
+      filter: none !important;
+    }
+
+
+    /* Small terminal caret */
+    .caret{
+      display:inline-block;
+      width:.65ch;
+      border-bottom: .2em solid #FF3DF2;
+      transform: translateY(.12em);
+      animation: blink 1s steps(1,end) infinite;
+      margin-left:.1ch;
+    }
+    @keyframes blink{ 50%{opacity:0;} }
+  </style>
+</head>
+
+<body class="scanlines font-sans overflow-x-hidden">
+  <!-- Top progress -->
+  <div id="progress" class="fixed top-0 left-0 h-2 w-0 bg-tech-cyan z-50"></div>
+
+  <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-4">
+      <a href="#home" class="inline-flex items-center gap-3">
+        <span class="inline-flex shrink-0 h-10 w-10 items-center justify-center bg-tech-lime border-4 border-ink shadow-brutalSm">
+          <span class="font-mono font-semibold text-ink">ST</span>
+        </span>
+        <div class="leading-tight">
+          <div class="font-semibold">Sebastiano Ticli</div>
+          <div class="hidden sm:block text-sm font-mono opacity-70">Full Stack &amp; Mobile Developer</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-2 font-mono text-sm">
+        <a class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm press transition" href="#progetti">Progetti</a>
+        <a class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm press transition" href="#bio">Bio</a>
+        <a class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm press transition" href="#stack">Stack</a>
+        <a class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm press transition" href="#contatti">Contatti</a>
+      </nav>
+
+      <div class="flex items-center gap-2">        
+        <a id="btnCv" href="Assets/Resume/CV-Sebastiano-Ticli.pdf"
+          class="inline-flex items-center gap-2 px-3 py-2 border-4 border-ink bg-tech-amber shadow-brutalSm press transition font-mono text-sm">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          CV
+        </a>
+
+        <button id="btnMenu" class="md:hidden inline-flex items-center gap-2 px-3 py-2 border-4 border-ink bg-white shadow-brutalSm font-mono text-sm press transition">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden mt-3 border-4 border-ink bg-white shadow-brutal p-3 font-mono text-sm">
+      <div class="grid grid-cols-2 gap-2">
+        <a class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm" href="#progetti">Progetti</a>
+        <a class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm press transition" href="#bio">Bio</a>
+        <a class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm" href="#stack">Stack</a>
+        <a class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm" href="#contatti">Contatti</a>
+        <a class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm" href="#home">Top</a>
+      </div>
+    </div>
+
+    <main id="home" class="mt-8">
+      <!-- HERO (clean, via di mezzo) -->
+      <section class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 border-4 border-ink bg-white shadow-brutal p-6 reveal">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 border-4 border-ink bg-tech-cyan font-mono text-sm shadow-brutalSm">DISPONIBILE</span>
+            <span class="px-3 py-1 border-4 border-ink bg-tech-lime font-mono text-sm shadow-brutalSm">WEB • DESKTOP • MOBILE</span>
+          </div>
+
+          <h1 class="mt-5 text-4xl sm:text-5xl font-bold leading-[1.05]">
+            Sviluppo software sapendo cosa serve a chi lo <span class="bg-tech-magenta text-white px-2 border-4 border-ink shadow-brutalSm inline-block -rotate-1">userà</span>
+          </h1>
+
+          <p class="mt-4 text-lg opacity-80">
+            Junior developer con React, Python e Flutter. Dal 2021 gestisco un’azienda di porte e infissi, nel 2026 mi sono diplomato all’ITS Steve Jobs Academy.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#progetti" class="inline-flex items-center gap-2 px-4 py-3 border-4 border-ink bg-white shadow-brutal press transition font-mono">
+              <i data-lucide="rocket" class="w-5 h-5"></i>
+              Progetti
+            </a>
+            <a href="#contatti" class="inline-flex items-center gap-2 px-4 py-3 border-4 border-ink bg-white shadow-brutal press transition font-mono">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              Contatti
+            </a>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 border-4 border-ink bg-ink text-paper shadow-brutal p-6 reveal">
+          <div class="flex items-center justify-between">
+            <div class="font-mono text-sm text-tech-lime/90">~/sebastiano</div>
+            <div class="flex gap-2">
+              <span class="h-3 w-3 bg-tech-magenta border-2 border-paper inline-block"></span>
+              <span class="h-3 w-3 bg-tech-amber border-2 border-paper inline-block"></span>
+              <span class="h-3 w-3 bg-tech-lime border-2 border-paper inline-block"></span>
+            </div>
+          </div>
+
+          <div class="mt-4 border-4 border-tech-lime/80 p-4 font-mono text-sm leading-relaxed">
+            <div><span class="text-tech-lime">$</span> whoami</div>
+            <div class="text-tech-lime/90 mt-1">Sebastiano Ticli<span class="caret"></span></div>
+
+            <div class="mt-4"><span class="text-tech-lime">$</span> from</div>
+            <div class="text-tech-lime/90 mt-1">Caltagirone, Catania, Italia</div>
+
+            <div class="mt-4"><span class="text-tech-lime">$</span> focus</div>
+            <div class="text-tech-lime/90 mt-1">React • Python • Flutter</div>
+
+            <div class="mt-4"><span class="text-tech-lime">$</span> github</div>
+            <div class="text-tech-lime/90 mt-1">
+              <a id="ghLink" class="underline decoration-2 underline-offset-4" href="https://github.com/Vastjia89" target="_blank" rel="noreferrer">
+                github.com/Vastjia89
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <a href="mailto:sebasticli@gmail.com" class="border-4 border-paper bg-tech-mail text-ink shadow-brutalSm p-3 font-mono text-sm inline-flex items-center justify-between press transition">
+              <span>Email</span>
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/sebastiano-ticli/" target="_blank" rel="noreferrer"
+              class="border-4 border-paper bg-tech-cyan text-ink shadow-brutalSm p-3 font-mono text-sm inline-flex items-center justify-between press transition">
+              LinkedIn <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </aside>
+      
+      </section>
+
+      <!-- BIO -->
+      <section id="bio" class="mt-12">
+        <h2 class="text-3xl font-bold reveal">Bio</h2>
+        <p class="mt-2 opacity-80 reveal">Un paio di righe su di me e su come lavoro.</p>
+
+        <div class="mt-5 grid lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Image (left) -->
+          <div class="lg:col-span-5 border-4 border-ink bg-white shadow-brutal p-4 reveal">
+            <div class="border-4 border-ink bg-paper shadow-brutalSm p-3">
+              <img
+                src="Assets/images/Bio.webp"
+                alt="Illustrazione di Sebastiano (stile anime minimal)"
+                class="w-full h-auto object-contain image-card"
+                loading="lazy"
+              />
+            </div>
+</div>
+
+          <!-- Text (right) -->
+          <div class="lg:col-span-7 border-4 border-ink bg-white shadow-brutal p-6 reveal">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="border-4 border-ink bg-paper shadow-brutalSm p-4">
+                <div class="font-semibold text-xs opacity-70">CHI SONO</div>
+                <p class="mt-2 opacity-85">
+                  Ho lavorato per oltre 10 anni tra vendita, produzione e gestione. Nel 2024 ho scelto di cambiare mestiere e nel 2026 mi sono diplomato come Sviluppatore Software, con 104/110. Oggi creo web app e strumenti pratici, partendo dai problemi che conosco.
+                </p>
+              </div>
+
+              <div class="border-4 border-ink bg-paper shadow-brutalSm p-4">
+                <div class="font-semibold text-xs opacity-70">COME LAVORO</div>
+                <ul class="mt-2 space-y-1 opacity-85">
+                  <li>• Analizzo il problema prima di scrivere codice</li>
+                  <li>• Sviluppo interfacce semplici e responsive</li>
+                  <li>• Scrivo codice chiaro e ben organizzato</li>
+                  <li>• Miglioro il progetto in modo progressivo</li>
+                </ul>
+              </div>
+            </div>
+<!-- WORK IN PROGRESS -->
+            <div class="mt-4 border-4 border-ink bg-tech-cyan shadow-brutalSm p-4">
+              <div class="font-mono text-sm text-ink">
+                <span class="font-semibold">Cosa cerco:</span><br>
+                • Un ruolo da Junior Developer<br>
+                • React, Python o Flutter<br>
+                • In Italia: in sede, ibrido o da remoto
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS (clean grid, less noise) -->
+      <section id="progetti" class="mt-12">
+        <div class="flex items-end justify-between gap-4">
+          <h2 class="text-3xl font-bold reveal">Progetti</h2>
+          <p class="mt-2 opacity-80 reveal">Cosa ho costruito finora.</p>
+        </div>
+<div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- CareLedger -->
+          <article class="border-4 border-ink bg-white shadow-brutal p-5 reveal flex flex-col">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-sm">
+              <span class="px-2 py-1 border-4 border-ink bg-tech-lime shadow-brutalSm">WEB + ML</span>
+              <span class="px-2 py-1 border-4 border-ink bg-paper shadow-brutalSm">React • TypeScript • Python</span>
+            </div>
+            <div class="mt-4 border-4 border-ink shadow-brutalSm overflow-hidden">
+              <img src="Assets/images/projects/careledger.webp" alt="Schermata di CareLedger"
+                class="w-full aspect-[16/10] object-cover object-top project-image border-white border-4" loading="lazy" />
+            </div>
+            <h3 class="mt-4 text-xl font-bold">CareLedger</h3>
+            <p class="mt-2 mb-4 opacity-80">Prototipo open source pensato per aiutare i rifugi a finanziare le cure degli animali più difficili da adottare. I modelli sono addestrati in Python e girano nel browser, senza server. Creato per l’hackathon Kaggle di PetFinder.my. Pagamenti e rifugi nella demo sono simulati.</p>
+            <div class="mt-auto flex flex-wrap gap-2 font-mono text-sm">
+              <a href="https://github.com/Vastjia89/careledger-petfinder-ai-fur-good" target="_blank" rel="noreferrer" class="px-3 py-2 border-4 border-ink bg-tech-cyan shadow-brutalSm press transition inline-flex items-center gap-2">
+                Repo <i data-lucide="github" class="w-4 h-4"></i>
+              </a>
+              <a href="https://vastjia89.github.io/careledger-petfinder-ai-fur-good/" target="_blank" rel="noreferrer" class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm press transition inline-flex items-center gap-2">
+                Demo <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </article>
+<!-- D20 at Hand -->
+          <article class="border-4 border-ink bg-white shadow-brutal p-5 reveal flex flex-col">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-sm">
+              <span class="px-2 py-1 border-4 border-ink bg-tech-lime shadow-brutalSm">WEB</span>
+              <span class="px-2 py-1 border-4 border-ink bg-paper shadow-brutalSm">React • TypeScript • Vite</span>
+            </div>
+            <div class="mt-4 border-4 border-ink shadow-brutalSm overflow-hidden">
+              <img src="Assets/images/projects/d20-at-hand.webp" alt="Logo di D20 at Hand"
+                class="w-full aspect-[16/10] object-cover object-top project-image border-white border-4" loading="lazy" />
+            </div>
+            <h3 class="mt-4 text-xl font-bold">D20 at Hand</h3>
+            <p class="mt-2 mb-4 opacity-80">Console per chi conduce partite di Dungeons &amp; Dragons: combattimenti, personaggi, mostri, incantesimi e dadi. Usa i dati della D&amp;D 5e API. Progetto didattico.</p>
+            <div class="mt-auto flex flex-wrap gap-2 font-mono text-sm">
+              <a href="https://github.com/Vastjia89/D20atHand" target="_blank" rel="noreferrer" class="px-3 py-2 border-4 border-ink bg-tech-cyan shadow-brutalSm press transition inline-flex items-center gap-2">
+                Repo <i data-lucide="github" class="w-4 h-4"></i>
+              </a>
+              <a href="https://vastjia89.github.io/D20atHand/" target="_blank" rel="noreferrer" class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm press transition inline-flex items-center gap-2">
+                Demo <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </article>
+<!-- Operis -->
+          <article class="border-4 border-ink bg-white shadow-brutal p-5 reveal flex flex-col">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-sm">
+              <span class="px-2 py-1 border-4 border-ink bg-tech-lime shadow-brutalSm">DESKTOP</span>
+              <span class="px-2 py-1 border-4 border-ink bg-paper shadow-brutalSm">Flutter • SQLite</span>
+            </div>
+            <div class="mt-4 border-4 border-ink shadow-brutalSm overflow-hidden">
+              <img src="Assets/images/projects/operis-prev.png" alt="Logo di Operis"
+                class="w-full aspect-[16/10] object-cover object-top project-image border-white border-4" loading="lazy" />
+            </div>
+            <h3 class="mt-4 text-xl font-bold">Operis</h3>
+            <p class="mt-2 mb-4 opacity-80">Gestionale di entrate e uscite per Windows. Tiene separati i conti dell’attività da quelli della famiglia e crea report grafici.</p>
+            <div class="mt-auto flex flex-wrap gap-2 font-mono text-sm">
+              <span class="px-3 py-2 border-4 border-ink bg-paper">Codice privato</span>
+            </div>
+          </article>
+<!-- MyBirds -->
+          <article class="border-4 border-ink bg-white shadow-brutal p-5 reveal flex flex-col">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-sm">
+              <span class="px-2 py-1 border-4 border-ink bg-tech-lime shadow-brutalSm">WEB</span>
+              <span class="px-2 py-1 border-4 border-ink bg-paper shadow-brutalSm">Angular • TypeScript • SCSS</span>
+            </div>
+            <div class="mt-4 border-4 border-ink shadow-brutalSm overflow-hidden">
+              <img src="Assets/images/projects/mybirds.webp" alt="Schermata di MyBirds"
+                class="w-full aspect-[16/10] object-cover object-top project-image border-white border-4" loading="lazy" />
+            </div>
+            <h3 class="mt-4 text-xl font-bold">MyBirds</h3>
+            <p class="mt-2 mb-4 opacity-80">Frontend di un piccolo e-commerce, ispirato ad Allbirds: catalogo, filtri e carrello. Progetto didattico.</p>
+            <div class="mt-auto flex flex-wrap gap-2 font-mono text-sm">
+              <a href="https://github.com/Vastjia89/MyBirds-Angular13" target="_blank" rel="noreferrer" class="px-3 py-2 border-4 border-ink bg-tech-cyan shadow-brutalSm press transition inline-flex items-center gap-2">
+                Repo <i data-lucide="github" class="w-4 h-4"></i>
+              </a>
+              <a href="https://vastjia89.github.io/MyBirds-Angular13/" target="_blank" rel="noreferrer" class="px-3 py-2 border-4 border-ink bg-white shadow-brutalSm press transition inline-flex items-center gap-2">
+                Demo <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VISUAL BREAK -->
+      <section class="mt-12">
+        <div class="border-4 border-ink bg-white shadow-brutal p-4 reveal">
+          <div class="border-4 border-ink bg-paper shadow-brutalSm p-3">
+            <img
+              src="Assets/images/Work.webp"
+              alt="Illustrazione di Sebastiano al lavoro di sera (stile anime)"
+              class="w-full h-auto object-cover image-card"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- STACK -->
+      <section id="stack" class="mt-12">
+        <h2 class="text-3xl font-bold reveal">Stack</h2>
+        <p class="mt-2 opacity-80 reveal">Le tecnologie che uso e quelle che ho studiato.</p>
+        <div class="mt-5 grid lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 border-4 border-ink bg-white shadow-brutal p-6 reveal">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="border-4 border-ink bg-paper shadow-brutalSm p-4">
+                <div class="font-mono text-xs opacity-70">WEB E MOBILE</div>
+                <div class="mt-1 font-semibold">React • TypeScript • Flutter • HTML • CSS</div>
+                <div class="mt-2 text-sm opacity-80">Componenti, routing, state, UI responsive.</div>
+              </div>
+              <div class="border-4 border-ink bg-paper shadow-brutalSm p-4">
+                <div class="font-mono text-xs opacity-70">BACKEND</div>
+                <div class="mt-1 font-semibold">Python • REST API</div>
+                <div class="mt-2 text-sm opacity-80">Ho studiato anche Java, Node.js, PHP e Angular.</div>
+              </div>
+              <div class="border-4 border-ink bg-paper shadow-brutalSm p-4">
+                <div class="font-mono text-xs opacity-70">DATA</div>
+                <div class="mt-1 font-semibold">MySQL • MongoDB • SQLite • SQL</div>
+                <div class="mt-2 text-sm opacity-80">Progettazione database, query, gestione dati, persistenza locale.</div>
+              </div>
+              <div class="border-4 border-ink bg-paper shadow-brutalSm p-4">
+                <div class="font-mono text-xs opacity-70">SOFT SKILLS</div>
+                <div class="mt-1 font-semibold">Problem Solving • Affidabilità • Comunicazione • Teamwork • Autonomia</div>
+                <div class="mt-2 text-sm opacity-80">Gestione responsabilità, organizzazione del lavoro, apprendimento continuo.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 border-4 border-ink bg-white shadow-brutal p-6 reveal">
+            <h3 class="text-xl font-bold">Toolbox</h3>
+            <p class="mt-2 opacity-80">Strumenti e abitudini che uso nel day-to-day.</p>
+            <div class="mt-4 flex flex-wrap gap-2 font-mono text-sm">
+              <span class="px-2 py-1 border-4 border-ink bg-tech-vscode shadow-brutalSm">VS Code</span>
+              <span class="px-2 py-1 border-4 border-ink bg-tech-github shadow-brutalSm">GitHub</span>
+              <span class="px-2 py-1 border-4 border-ink bg-tech-docker text-white shadow-brutalSm">Docker</span>
+              <span class="px-2 py-1 border-4 border-ink bg-tech-google shadow-brutalSm">Google Colab</span>
+              
+              <span class="px-2 py-1 border-4 border-ink bg-tech-canva shadow-brutalSm">Canva</span>
+              <span class="px-2 py-1 border-4 border-ink bg-tech-trello text-white shadow-brutalSm">Trello</span>
+              <span class="px-2 py-1 border-4 border-ink bg-tech-miro shadow-brutalSm">Miro</span>
+              <span class="px-2 py-1 border-4 border-ink bg-tech-postman shadow-brutalSm">Postman</span>
+              
+              <span class="px-2 py-1 border-4 border-ink bg-tech-microsoft text-white shadow-brutalSm">Microsoft 365</span>
+            </div>
+          </div>
+        </div>
+        
+<!-- CERTIFICAZIONI -->
+        <div class="mt-6 border-4 border-ink bg-white shadow-brutal p-6 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+            <div>
+              <h3 class="text-2xl font-bold">Certificazioni e badge</h3>
+              <p class="mt-1 opacity-80">
+                I corsi completati, con il link per verificarli.
+              </p>
+            </div>
+            <div class="font-mono text-sm opacity-70">AWS • Cisco • Kaggle</div>
+          </div>
+
+          <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Badge card -->
+            <div class="border-4 border-ink bg-paper shadow-brutalSm p-4 press transition">
+              <div class="flex items-start gap-3">
+                <img src="Assets/badges/aws-cloud-ops.png" alt="AWS Educate Cloud Ops badge" class="h-12 w-12 object-contain" loading="lazy" />
+                <div class="min-w-0">
+                  <div class="font-mono text-xs opacity-70">AWS Educate</div>
+                  <div class="font-semibold leading-tight">Getting Started with Cloud Ops</div>
+                  <div class="mt-1 text-sm opacity-80">Rilasciato da AWS • <span class="font-mono">2025</span></div>
+                  <a href="https://www.credly.com/badges/72cbc366-c279-4943-ae69-a2f07ccab6b4/linked_in?t=t7gmpp" class="mt-2 inline-flex items-center gap-1 font-mono text-sm underline decoration-2 underline-offset-4" target="_blank" rel="noreferrer">
+                    Verifica <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-4 border-ink bg-paper shadow-brutalSm p-4 press transition">
+              <div class="flex items-start gap-3">
+                <img src="Assets/badges/aws-compute.png" alt="AWS Educate Compute badge" class="h-12 w-12 object-contain" loading="lazy" />
+                <div class="min-w-0">
+                  <div class="font-mono text-xs opacity-70">AWS Educate</div>
+                  <div class="font-semibold leading-tight">Getting Started with Compute</div>
+                  <div class="mt-1 text-sm opacity-80">Rilasciato da AWS • <span class="font-mono">2025</span></div>
+                  <a href="https://www.credly.com/badges/3f09ca5b-3280-4da3-afb9-02696b79f4f1/linked_in?t=t7h1nx" class="mt-2 inline-flex items-center gap-1 font-mono text-sm underline decoration-2 underline-offset-4" target="_blank" rel="noreferrer">
+                    Verifica <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-4 border-ink bg-paper shadow-brutalSm p-4 press transition">
+              <div class="flex items-start gap-3">
+                <img src="Assets/badges/aws-storage.png" alt="AWS Educate Storage badge" class="h-12 w-12 object-contain" loading="lazy" />
+                <div class="min-w-0">
+                  <div class="font-mono text-xs opacity-70">AWS Educate</div>
+                  <div class="font-semibold leading-tight">Getting Started with Storage</div>
+                  <div class="mt-1 text-sm opacity-80">Rilasciato da AWS • <span class="font-mono">2025</span></div>
+                  <a href="https://www.credly.com/badges/509b1532-66b2-43eb-b811-ae4c16903445/linked_in?t=t7d5se" class="mt-2 inline-flex items-center gap-1 font-mono text-sm underline decoration-2 underline-offset-4" target="_blank" rel="noreferrer">
+                    Verifica <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-4 border-ink bg-paper shadow-brutalSm p-4 press transition">
+              <div class="flex items-start gap-3">
+                <img src="Assets/badges/aws-cloud-101.png" alt="AWS Educate Cloud 101 badge" class="h-12 w-12 object-contain" loading="lazy" />
+                <div class="min-w-0">
+                  <div class="font-mono text-xs opacity-70">AWS Educate</div>
+                  <div class="font-semibold leading-tight">Introduction to Cloud 101</div>
+                  <div class="mt-1 text-sm opacity-80">Rilasciato da AWS • <span class="font-mono">2025</span></div>
+                  <a href="https://www.credly.com/badges/415ac198-1c8c-4fd0-b116-6fa91c409004" class="mt-2 inline-flex items-center gap-1 font-mono text-sm underline decoration-2 underline-offset-4" target="_blank" rel="noreferrer">
+                    Verifica <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-4 border-ink bg-paper shadow-brutalSm p-4 press transition">
+              <div class="flex items-start gap-3">
+                <img src="Assets/badges/cisco-html-essentials.png" alt="Cisco HTML Essentials badge" class="h-12 w-12 object-contain" loading="lazy" />
+                <div class="min-w-0">
+                  <div class="font-mono text-xs opacity-70">Cisco</div>
+                  <div class="font-semibold leading-tight">HTML Essentials</div>
+                  <div class="mt-1 text-sm opacity-80">Rilasciato da Cisco • <span class="font-mono">2026</span></div>
+                  <a href="https://www.credly.com/badges/87efdcdc-b7db-4ef2-844d-a2ff34b357cd/linked_in?t=t9wdpu" class="mt-2 inline-flex items-center gap-1 font-mono text-sm underline decoration-2 underline-offset-4" target="_blank" rel="noreferrer">
+                    Verifica <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-4 border-ink bg-paper shadow-brutalSm p-4">
+              <div class="flex items-start gap-3">
+                <img src="Assets/badges/kaggle-pandas.png" alt="Kaggle Pandas badge" class="h-12 w-12 object-contain" loading="lazy" />
+                <div class="min-w-0">
+              <div class="font-mono text-xs opacity-70">Kaggle</div>
+              <div class="mt-1 font-semibold">Micro Corso di Pandas</div>
+              <div class="mt-2 text-sm opacity-80">Rilasciato da Kaggle • <span class="font-mono">2025</span></div>
+              <a href="https://www.kaggle.com/learn/certification/sebasticli/pandas" class="mt-2 inline-flex items-center gap-1 font-mono text-sm underline decoration-2 underline-offset-4" target="_blank" rel="noreferrer">
+                    Verifica <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+              </div>
+          </div>
+        </div>
+      </section>
+
+<!-- CONTATTI -->
+      <section id="contatti" class="mt-12 mb-10">
+        <h2 class="text-3xl font-bold reveal">Contatti</h2>
+        
+        <div class="mt-5 grid lg:grid-cols-12 gap-5 items-start">
+          <!-- Left: contact cards -->
+          <div class="lg:col-span-7 border-4 border-ink bg-white shadow-brutal p-6 reveal">
+            <div class="grid sm:grid-cols-2 gap-3 font-mono text-sm">
+              <a href="mailto:sebasticli@gmail.com" class="border-4 border-ink bg-tech-mail shadow-brutalSm p-4 press transition inline-flex items-center justify-between break-all">
+                sebasticli@gmail.com <i data-lucide="mail" class="w-4 h-4"></i>
+              </a>
+
+              <a href="https://github.com/Vastjia89" target="_blank" rel="noreferrer"
+                class="border-4 border-ink bg-tech-cyan shadow-brutalSm p-4 press transition inline-flex items-center justify-between">
+                GitHub <i data-lucide="github" class="w-4 h-4"></i>
+              </a>
+
+              <a href="https://www.linkedin.com/in/sebastiano-ticli/" target="_blank" rel="noreferrer"
+                class="border-4 border-ink bg-tech-linkedin text-white shadow-brutalSm p-4 press transition inline-flex items-center justify-between">
+                LinkedIn <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+
+              <!-- Discord copy -->
+              <a href="https://discord.com/users/292687480946294784" target="_blank"
+                class="border-4 border-ink bg-tech-discord text-white shadow-brutalSm p-4 press transition inline-flex items-center justify-between">
+                <span>Contattami su Discord</span>
+                <svg xmlns="http://www.w3.org/2000/svg" 
+                  viewBox="0 0 127.14 96.36" 
+                  class="w-6 h-6 fill-white">
+                  <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83,97.68,97.68,0,0,0-29.08,0A72.37,72.37,0,0,0,45.67,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.33,56.6.73,80.21A105.73,105.73,0,0,0,32.71,96.36a77.7,77.7,0,0,0,6.62-10.75,68.42,68.42,0,0,1-10.47-5c.88-.66,1.73-1.35,2.55-2.07a75.57,75.57,0,0,0,64.68,0c.83.72,1.68,1.41,2.55,2.07a68.68,68.68,0,0,1-10.48,5,77.43,77.43,0,0,0,6.63,10.75A105.25,105.25,0,0,0,126.41,80.22C128.89,52.84,122.18,29.11,107.7,8.07ZM42.45,65.69c-6.29,0-11.44-5.74-11.44-12.8S36,40.09,42.45,40.09,53.9,45.83,53.9,52.89,48.75,65.69,42.45,65.69Zm42.24,0c-6.29,0-11.44-5.74-11.44-12.8S78.4,40.09,84.69,40.09s11.45,5.74,11.45,12.8S91,65.69,84.69,65.69Z"/>
+                </svg> 
+              </a>
+            </div>
+
+            <div class="mt-5 border-4 border-ink bg-paper shadow-brutalSm p-4 font-mono text-sm">
+
+              <p class="mb-3">Cerchi uno sviluppatore junior?</p>
+
+              <p class="mb-2">Per risponderti meglio, puoi indicare:</p>
+
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Ruolo e azienda</li>
+                <li>Tecnologie usate</li>
+                <li>Sede o lavoro da remoto</li>
+              </ul>
+
+              <p class="mt-3">Hai invece un progetto da realizzare? Raccontami cosa ti serve.</p>
+
+              <p class="mt-3">Ti risponderò il prima possibile.</p>
+
+            </div>
+          </div>
+          <!-- Right: image + CTA -->
+          <div class="lg:col-span-5 flex flex-col gap-5 reveal">
+            <!-- Image for contacts -->
+            <div class="border-4 border-ink bg-white shadow-brutal p-4">
+              <div class="border-4 border-ink bg-paper shadow-brutalSm p-3">
+                <img
+                  src="Assets/images/Contact.webp"
+                  alt="Illustrazione di Sebastiano al telefono (contatti)"
+                  class="w-full h-auto object-contain image-card"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+
+            <div class="border-4 border-ink bg-ink text-paper shadow-brutal p-6">
+              <h3 class="text-xl font-bold">Scrivimi</h3>
+              <p class="mt-2 text-paper/80">Un click e parti con una mail già pronta.</p>
+              <a href="mailto:sebasticli@gmail.com?subject=Contatto%20dal%20portfolio&body=Ciao%20Sebastiano,%0A%0A"
+                class="mt-4 inline-flex items-center gap-2 px-4 py-3 border-4 border-paper bg-tech-lime text-ink shadow-brutal press transition font-mono">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                Scrivi una mail
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="border-4 border-ink bg-white shadow-brutal p-5 font-mono text-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>© <span id="year"></span> Sebastiano Ticli</div>
+        <div class="flex flex-wrap gap-2">
+          <a class="px-3 py-2 border-4 border-ink bg-paper shadow-brutalSm press transition" href="#home">Top</a>
+          <a class="px-3 py-2 border-4 border-ink bg-paper shadow-brutalSm press transition" href="#progetti">Progetti</a>
+          <a class="px-3 py-2 border-4 border-ink bg-paper shadow-brutalSm press transition" href="#contatti">Contatti</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const els = Array.from(document.querySelectorAll(".reveal"));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add("is-visible"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+
+    // Mobile menu toggle
+    const btnMenu = document.getElementById("btnMenu");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if(btnMenu){
+      btnMenu.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    }
+
+    // Progress bar
+    const bar = document.getElementById("progress");
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const scrolled = (doc.scrollTop) / (doc.scrollHeight - doc.clientHeight);
+      bar.style.width = Math.max(0, Math.min(1, scrolled)) * 100 + "%";
+    };
+    document.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Copy Discord ID
+    const copyBtn = document.getElementById("copyDiscord");
+    const copyLabel = document.getElementById("copyDiscordLabel");
+    copyBtn?.addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText("292687480946294784");
+        if(copyLabel) copyLabel.textContent = "Copiato!";
+        setTimeout(() => { if(copyLabel) copyLabel.textContent = "Copia"; }, 1200);
+      }catch(e){
+        if(copyLabel) copyLabel.textContent = "Errore";
+        setTimeout(() => { if(copyLabel) copyLabel.textContent = "Copia"; }, 1200);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.vscode/
+# Immagini originali, sostituite dalle versioni .webp
+Assets/images/*.png
+Assets/images/projects/MyBirds.png
+Assets/images/projects/d20AHLogo1.png
